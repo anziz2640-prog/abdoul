@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Message confidentiel</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle,#421536,#050505 70%);
+color:#f8d8eb;
+font-family:'Cormorant Garamond',serif;
+}
+
+.container{
+width:90%;
+max-width:600px;
+text-align:center;
+z-index:5;
+}
+
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:#ff8fd4;
+border-radius:50%;
+animation:shine 3s infinite;
+}
+
+@keyframes shine{
+50%{opacity:1}
+0%,100%{opacity:.2}
+}
+
+.petal{
+position:fixed;
+top:-20px;
+animation:fall 7s linear forwards;
+font-size:20px;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+button{
+background:none;
+border:1px solid #ff79ca;
+color:#ffd3eb;
+padding:15px 35px;
+border-radius:50px;
+font-size:20px;
+box-shadow:0 0 25px #ff79ca;
+cursor:pointer;
+}
+
+.loading,.message,.final{
+display:none;
+}
+
+.bar{
+height:15px;
+border:1px solid #ff79ca;
+border-radius:20px;
+overflow:hidden;
+margin-top:25px;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:#ff9ddd;
+}
+
+.message{
+padding:30px;
+border-radius:25px;
+background:#ffffff0d;
+border:1px solid #ff79ca;
+box-shadow:0 0 30px #ff79ca55;
+}
+
+h1{
+color:#ff9ddd;
+font-size:34px;
+}
+
+#texte{
+font-size:24px;
+line-height:1.45;
+}
+
+.final{
+font-size:30px;
+line-height:1.5;
+text-shadow:0 0 20px #ff79ca;
+animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+50%{opacity:.6}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<button id="open">✦ Ouvrir le message ✦</button>
+
+<div class="loading" id="loading">
+<h2>🔒 Décryptage du message...</h2>
+<div class="bar"><div class="progress" id="progress"></div></div>
+<p id="percent">0%</p>
+</div>
+
+<div class="message" id="message">
+<h1>🔒 Message confidentiel</h1>
+<p><strong>Chloé Barranco</strong></p>
+<p id="texte"></p>
+</div>
+
+<div class="final" id="final">
+Je t'ai promis de ne jamais t'abandonner...<br>
+et je tiens toujours mes promesses !!!
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<80;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+document.body.appendChild(s);
+}
+
+setInterval(()=>{
+let p=document.createElement("div");
+p.className="petal";
+p.innerHTML="🌸";
+p.style.left=Math.random()*100+"%";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),7000);
+},800);
+
+
+const texteComplet=
+`Je t'ai fait une promesse au moment où j'ai ouvert les yeux.
+
+Peu importe le temps ou les épreuves, je ne l'ai jamais oubliée.
+
+D'ici là... sois sage. 🙃`;
+
+
+let open=document.getElementById("open");
+let loading=document.getElementById("loading");
+let progress=document.getElementById("progress");
+let percent=document.getElementById("percent");
+let message=document.getElementById("message");
+let texte=document.getElementById("texte");
+let final=document.getElementById("final");
+
+open.onclick=()=>{
+
+open.style.display="none";
+loading.style.display="block";
+
+let n=0;
+
+let t=setInterval(()=>{
+
+n++;
+progress.style.width=n+"%";
+percent.innerHTML=n+"%";
+
+if(n>=100){
+
+clearInterval(t);
+loading.style.display="none";
+message.style.display="block";
+write();
+
+}
+
+},40);
+
+};
+
+
+let i=0;
+
+function write(){
+
+if(i<texteComplet.length){
+
+if(texteComplet[i]=="\n")
+texte.innerHTML+="<br><br>";
+else
+texte.innerHTML+=texteComplet[i];
+
+i++;
+
+setTimeout(write,60);
+
+}else{
+
+setTimeout(()=>{
+
+message.style.display="none";
+final.style.display="block";
+
+},3000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
